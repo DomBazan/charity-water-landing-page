@@ -1,0 +1,5 @@
+- [x] Create src/index.js with React entry point code
+- [x] Remove logo.svg import and img tag from App.js
+- [x] Update App.css with Charity: Water landing page styles
+- [x] Adjust CSS class names to match App.js structure
+- [x] Update App.js to match Canva landing page layout and content

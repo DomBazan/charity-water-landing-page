@@ -1,38 +1,269 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Avenir, 'Proxima Nova', Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+}
+
+h1, h2, h3 {
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+h2 {
+  font-size: 1.8em;
+  color: #2E9DF7;
+}
+
+h3 {
+  font-size: 1.3em;
+  color: #222;
+}
+
+p {
+  font-size: 1em;
+  line-height: 1.6;
+}
+
+/* App Container */
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Hero Section */
+.hero {
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 0 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  right: 0;
+  bottom: 0;
+  background: #2E9DF7;
+  clip-path: ellipse(70% 100% at 0% 50%);
+  opacity: 0.85;
+  z-index: 1;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.hero > * {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.hero h1 {
+  margin-bottom: 0.5em;
+  font-weight: 900;
+  font-size: 2.5em;
+  text-transform: uppercase;
+}
+
+.hero p {
+  font-size: 1.2em;
+  margin-bottom: 2em;
+  max-width: 500px;
+}
+
+/* Buttons */
+.donate-button {
+  background: #4FCB53;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(79, 203, 83, 0.10);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.donate-button:hover {
+  background: #159A48;
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Impact Story Section */
+.story {
+  background: #8BD1CB;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 0 100px 100px 0;
+  box-shadow: inset 10px 0 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.impact-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 40px;
+  width: 100%;
+}
+
+.impact-image {
+  width: 60%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.07);
+  object-fit: contain;
+  max-height: 500px;
+}
+
+.impact-text {
+  width: 40%;
+  text-align: left;
+  padding-left: 20px;
+  margin-right: 40px;
+}
+
+.impact-text h2 {
+  margin-bottom: 1em;
+  font-weight: 900;
+  font-size: 1.8em;
+  color: #2E9DF7;
+}
+
+/* Call to Action Section */
+.call-to-action {
+  background: #FFC907;
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 100px 100px 0 0;
+  box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.call-to-action h2 {
+  margin-bottom: 1em;
+  font-weight: 900;
+  font-size: 1.8em;
+  color: #222;
+}
+
+.call-to-action p {
+  margin-bottom: 2em;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+  background: #2E9DF7;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 0.9em;
+  font-family: 'Proxima Nova', Avenir, Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+footer img.footer-logo {
+  height: 18px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  margin-bottom: 2px;
+}
+
+/* Sections */
+.section {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(46, 157, 247, 0.07);
+  padding: 24px;
+  margin: 24px 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.4em;
   }
-  to {
-    transform: rotate(360deg);
+
+  .hero p {
+    font-size: 1em;
   }
+
+  .impact-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .impact-image,
+  .impact-text {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .donate-button {
+    width: 90%;
+  }
+}
+
+/* Hero Content Layout */
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hero-text {
+  max-width: 600px;
+  text-align: left;
+}
+
+/* Jerry Can Images in Hero */
+.hero-water-can {
+  width: 80px;
+  height: auto;
+}
+
+.hero-water-can.left {
+  margin-right: 20px;
+}
+
+.hero-water-can.right {
+  margin-left: 20px;
+}
+
+.inline-icon {
+  width: 20px;
+  height: auto;
+  vertical-align: middle;
+  margin: 0 6px;
 }
